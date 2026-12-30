@@ -3,10 +3,11 @@ import { style } from "@fia/core";
 /**
  * Every rule of the library. Colors are custom properties, so an app changes
  * them by setting its own; `light-dark()` follows the app's `color-scheme`, so
- * an app that never mentions it stays light.
+ * an app that never mentions it stays light. `:where()` lets the app's `:root`
+ * win even when its CSS comes first, as an imported file does.
  */
 const CSS = `
-:root {
+:where(:root) {
   --fui-radius: 8px;
   --fui-bg: light-dark(#ffffff, #0c0c10);
   --fui-bg-mute: light-dark(#f1f1f4, #1a1a22);
@@ -268,7 +269,8 @@ textarea.fui-input { resize: vertical; }
  *
  * The colors are light or dark as the app's `color-scheme` says. Set
  * `color-scheme: light dark` on `:root` to follow the system. To change a
- * color, set its property (`--fui-primary`, `--fui-radius`) in your own CSS.
+ * color, set its property (`--fui-primary`, `--fui-radius`) on `:root` in your
+ * own CSS, before or after this.
  *
  * @returns the `<style>` element
  *

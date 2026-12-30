@@ -44,7 +44,7 @@ html({ lang: "en" }, () => {
 
 ## Colors
 
-Set `color-scheme: light dark` on `:root` to follow the system, or `dark` for dark only. To change a color or the corners, set its property in your own CSS after `Styles()`:
+Set `color-scheme: light dark` on `:root` to follow the system, or `dark` for dark only. To change a color or the corners, set its property in your own CSS, such as a file you import:
 
 ```css
 :root {
