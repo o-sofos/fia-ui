@@ -4,7 +4,11 @@ Accessible UI components for [Fia](https://o-sofos.github.io/fia/): Accordion, A
 
 **[See them all, with live examples](https://o-sofos.github.io/fia-ui/)**
 
-`@fia/ui` isn't on JSR yet: 0.1.0 will be its first version.
+```sh
+bunx jsr add @fia/ui
+```
+
+It needs `@fia/core` 0.20.
 
 - **Names are required.** A field without a label or a dialog without a title doesn't compile.
 - **Light and dark.** The colors follow your app's `color-scheme`.

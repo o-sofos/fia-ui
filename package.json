@@ -17,7 +17,7 @@
     "check:publish": "bunx jsr publish --dry-run --allow-dirty"
   },
   "dependencies": {
-    "@fia/core": "npm:@jsr/fia__core@^0.19.3"
+    "@fia/core": "npm:@jsr/fia__core@^0.20.0"
   },
   "devDependencies": {
     "@happy-dom/global-registrator": "^21.0.4",
