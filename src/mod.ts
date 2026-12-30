@@ -16,6 +16,18 @@
  * });
  * ```
  *
+ * Your app must have one copy of `@fia/core`. Bun and npm install a second one
+ * for this package unless you tell them not to, and then the components land in
+ * the wrong place and don't see your app's state. With Bun, add this to
+ * `bunfig.toml` and run `bun install` again:
+ *
+ * ```toml
+ * [install]
+ * linker = "isolated"
+ * ```
+ *
+ * With npm, put `install-strategy=linked` in `.npmrc`. pnpm needs no setting.
+ *
  * @module
  */
 

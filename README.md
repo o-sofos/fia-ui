@@ -8,7 +8,13 @@ Accessible UI components for [Fia](https://o-sofos.github.io/fia/): Accordion, A
 bunx jsr add @fia/ui
 ```
 
-It needs `@fia/core` 0.20.
+It needs `@fia/core` 0.20, and **one copy of it** in your app. Bun and npm install a second copy for this package unless you tell them not to, and then the components land in the wrong place and don't see your app's state. Add the setting once, then install again:
+
+| | |
+|---|---|
+| Bun, in `bunfig.toml` | `[install]`<br>`linker = "isolated"` |
+| npm, in `.npmrc` | `install-strategy=linked` |
+| pnpm | Nothing to set |
 
 - **Names are required.** A field without a label or a dialog without a title doesn't compile.
 - **Light and dark.** The colors follow your app's `color-scheme`.
