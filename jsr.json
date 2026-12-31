@@ -1,10 +1,10 @@
 {
   "name": "@fia/ui",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "license": "MIT",
   "description": "Accessible UI components for Fia: buttons, fields, dialogs, tabs and more. Typed labels, light and dark, no CSS to set up.",
   "exports": { ".": "./src/mod.ts" },
-  "imports": { "@fia/core": "jsr:@fia/core@^0.20.0" },
+  "imports": { "@fia/core": "jsr:@fia/core@^0.21.0" },
   "minimumDependencyAge": { "age": "P1D", "exclude": ["jsr:@fia/core"] },
   "publish": {
     "include": ["src/**/*.ts", "README.md", "fia-analyzer.components.json"],

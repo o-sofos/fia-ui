@@ -5,7 +5,7 @@
     "": {
       "name": "fia-ui",
       "dependencies": {
-        "@fia/core": "npm:@jsr/fia__core@^0.20.0",
+        "@fia/core": "npm:@jsr/fia__core@^0.21.0",
       },
       "devDependencies": {
         "@happy-dom/global-registrator": "^21.0.4",
@@ -15,7 +15,7 @@
     },
   },
   "packages": {
-    "@fia/core": ["@jsr/fia__core@0.20.0", "https://npm.jsr.io/~/11/@jsr/fia__core/0.20.0.tgz", {}, "sha512-nFdEByaJIj808J8gHDJaCEQ2Y2F0n2/MLHHIrcnK7U1W+tY2fTfVu5n2VTyL3oRJ/u4HOEecb4D67t4fqBZMuw=="],
+    "@fia/core": ["@jsr/fia__core@0.21.0", "https://npm.jsr.io/@jsr/fia__core/-/fia__core-0.21.0.tgz", {}, "sha512-XkQ6ADivq7qCyvMfoZM5Vsgu5qFU0xE+ImQJ9+lLqb/+I+PnJnhyUsNzeq3XqynECE2XVd4ldbeJgSWodSYBzw=="],
 
     "@happy-dom/global-registrator": ["@happy-dom/global-registrator@21.0.4", "", { "dependencies": { "@types/node": ">=20.0.0", "happy-dom": "^21.0.4" } }, "sha512-Bbr0hW9hhDhBf3Jp0EyDlkCbFgbr0z2jd3BMKYOYW+fOkPM4Nx195GMXyCtRCGEgoNn6i09FabXrSkNFm2ONzg=="],
 
