@@ -1,7 +1,7 @@
 /** The pictures on the front page's cards: the components themselves, to look at. */
 
 import { $, Mut, div, p } from "@fia/core";
-import { Accordion, Alert, Autocomplete, Avatar, Badge, Breadcrumbs, Button, Card, Checkbox, Chip, Pagination, Progress, RadioGroup, Select, Slider, Switch, Table, Tabs, TextField } from "@fia/ui";
+import { Accordion, Alert, Autocomplete, Avatar, Badge, Breadcrumbs, Button, Card, Checkbox, Chip, Divider, Link, List, ListItem, NumberField, Pagination, Progress, RadioGroup, Select, Skeleton, Slider, Stepper, Switch, Table, Tabs, TextField, ToggleGroup } from "@fia/ui";
 
 export const PICTURES: Readonly<Record<string, () => void>> = {
   autocomplete: () => {
@@ -33,6 +33,47 @@ export const PICTURES: Readonly<Record<string, () => void>> = {
   },
   "text-field": () => {
     TextField({ label: "Your name", value: $(Mut("Ada")), autocomplete: "name" });
+  },
+  "number-field": () => {
+    NumberField({ label: "Guests", value: $(Mut<number | undefined>(2)), min: 1, max: 8 });
+  },
+  "toggle-button": () => {
+    ToggleGroup({ label: "Show", labelHidden: true, value: $(Mut<"list" | "map">("list")), options: [{ value: "list", label: "List" }, { value: "map", label: "Map" }] });
+  },
+  divider: () => {
+    div({ class: "full" }, () => {
+      Divider({ label: "or" });
+    });
+  },
+  list: () => {
+    div({ class: "full" }, () => {
+      List({ label: "People" }, () => {
+        for (const name of ["Ada", "Grace"]) ListItem({ label: name, start: () => Avatar({ name, size: "small", decorative: true }) });
+      });
+    });
+  },
+  skeleton: () => {
+    div({ class: "full" }, () => {
+      Skeleton({ label: "Loading", shape: "list", count: 2 });
+    });
+  },
+  // A real one is a landmark of the page
+  "app-bar": () => {
+    div({ class: "bar-picture" }, () => {
+      p({ class: "bar-picture-title", textContent: "Lamps" });
+      p("Shop");
+      p("Repairs");
+    });
+  },
+  link: () => {
+    div({ class: "in-a-row" }, () => {
+      Link({ label: "See all trips", href: "#/link" });
+    });
+  },
+  stepper: () => {
+    div({ class: "stepper-picture" }, () => {
+      Stepper({ label: "Order", vertical: true, step: 2, steps: [{ label: "Delivery" }, { label: "Payment" }] });
+    });
   },
   avatar: () => {
     div({ class: "in-a-row" }, () => {

@@ -16,10 +16,13 @@
   - a modal dialog makes the rest of the page dead, also what is on the top layer: a Snackbar moves into it.
   - forced colors (`forcedColors: "active"` in Playwright): transparent borders get a color and fields lose their background, so shapes drawn with them need a rule at the end of `styles.ts`.
   - a finger gets 44 px (`pointer: coarse`), and sizes around text are in `rem`.
-- Pass a `disabled` signal on as it is. Wrapped in a computed of its own, `fia-analyzer` (0.22) takes the button for one that is always disabled and reports W219.
+- Pass a `disabled` signal on as it is. Wrapped in a computed of its own, `fia-analyzer` (0.23) takes the button for one that is always disabled and reports W219.
 - A generic component (`Select`, `RadioGroup`, `Tabs`) has a generic overload and a body for `string`: Fia's types don't let a generic body write its signal.
 - A new component needs tests, demos in `site/demos/<slug>/`, a page in `site/pages/<slug>.ts` listed in `site/pages/index.ts`, and a picture in `site/ui/pictures.ts`. The props table must have every prop, or it doesn't compile.
 - Demos show their own source, so write them the way an app should.
+- A component that comes with another one (`List` and `ListItem`) has its props in the page's `also`.
+- A bar or a row of steps changes its shape with `@container`, by the room it has and not by the window.
+- Chrome counts with the mouse wheel in a focused `input type="number"`: `NumberField` is read-only for that moment.
 - Before finishing: `bun run check`, `bun run build`, and look at the page in light, dark and at phone width.
 
 ## UI: Fia (@fia/core)
