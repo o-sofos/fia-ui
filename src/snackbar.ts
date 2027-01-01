@@ -25,10 +25,10 @@ const time = (text: string): number => 4000 + 80 * text.length;
 /** How long a screen reader needs to find out that the element is in its new place */
 const SETTLE = 150;
 
-/** The dialog that covers the page, if there is one: nothing outside of it can be pressed or heard */
-const covering = (): HTMLDialogElement | undefined => {
+/** The dialogs that make the rest of the page dead: nothing outside of the top one can be pressed or heard */
+const modals = (): readonly HTMLDialogElement[] => {
   const dialogs = queryAll("dialog[open]");
-  return dialogs.ok ? dialogs.value.filter((el) => el.matches(":modal")).at(-1) : undefined;
+  return dialogs.ok ? dialogs.value.filter((el) => el.matches(":modal")) : [];
 };
 
 /**
@@ -98,29 +98,57 @@ export function Snackbar(props: SnackbarProps): HTMLDivElement {
     });
   });
 
+  // Into the dialog that covers the page, and out again: also when one opens, or closes, while the message is there
   $e(() => {
     if (!open.value) return;
-    const dialog = covering();
-    if (!dialog || dialog.contains(region)) return;
-    const raise = (): void => {
+    /** Whether `home` holds its place */
+    let away = false;
+    /** In the order they opened, which the page doesn't tell */
+    let dialogs = modals();
+    /** Runs until the message is said */
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const settle = (): void => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        timer = undefined;
+        ready.value = true;
+      }, SETTLE);
+    };
+    const back = (): void => {
+      // Without a place to go back to, as when its part of the page is gone, it goes too
+      region.remove();
+      home.replaceWith(region);
+      away = false;
+    };
+    const follow = (): void => {
+      const now = modals();
+      dialogs = [...dialogs.filter((el) => now.includes(el)), ...now.filter((el) => !dialogs.includes(el))];
+      const top = dialogs.at(-1);
+      if (top && !top.contains(away ? home : region)) {
+        if (region.parentNode === top) return;
+        if (!away) region.replaceWith(home);
+        away = true;
+        top.append(region);
+      } else if (away) back();
+      else return;
+      // What was said already isn't said again
+      if (timer !== undefined) {
+        ready.value = false;
+        settle();
+      }
+      // It left the top layer with the move, and comes back above the dialog
       if (message?.isConnected && "showPopover" in message && !message.matches(":popover-open")) message.showPopover();
     };
-    region.replaceWith(home);
-    dialog.append(region);
-    ready.value = false;
-    const timer = setTimeout(() => (ready.value = true), SETTLE);
-    raise();
-    const back = (): void => {
-      if (!home.isConnected) return;
-      home.replaceWith(region);
-      raise();
-    };
-    dialog.addEventListener("close", back);
+    settle();
+    follow();
+    const changes = new MutationObserver(follow);
+    // `childList` for a dialog that is taken off the page while it is open
+    changes.observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ["open"] });
     onCleanup(() => {
+      changes.disconnect();
       clearTimeout(timer);
       ready.value = true;
-      dialog.removeEventListener("close", back);
-      back();
+      if (away) back();
     });
   });
 

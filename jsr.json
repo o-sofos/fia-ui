@@ -1,6 +1,6 @@
 {
   "name": "@fia/ui",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "license": "MIT",
   "description": "Accessible UI components for Fia: buttons, fields, menus, tables, dialogs and more. Typed labels, light and dark, no CSS to set up.",
   "exports": { ".": "./src/mod.ts" },
