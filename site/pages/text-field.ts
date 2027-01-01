@@ -31,7 +31,7 @@ export const TEXT_FIELD: ComponentPage = {
     inputMode: { type: "\"text\" | \"numeric\" | \"decimal\" | \"tel\" | \"email\" | \"url\" | \"search\"", text: "Which keys a phone shows. Left out, `type` decides." },
     enterKeyHint: { type: "\"enter\" | \"done\" | \"go\" | \"next\" | \"previous\" | \"search\" | \"send\"", text: "What the Enter key of a phone says." },
     name: { type: "string", text: "Its name in a form that is sent." },
-    required: { type: "boolean", initial: "false", text: "Whether it has to be filled in. The label shows a star." },
+    required: { type: "boolean", initial: "false", text: "Whether it has to be filled in. The label shows a star: say once in the form what it means." },
     disabled: { type: "boolean | Signal<boolean>", initial: "false", text: "Whether it can't be changed now." },
   } satisfies PropsOf<TextFieldProps>,
 };

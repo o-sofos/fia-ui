@@ -21,7 +21,8 @@ const group = (chip: Element): Element | null => (chip.parentElement instanceof 
 
 /**
  * A word or two about something: a tag, a status, a filter that is on. Put
- * several in a list. When one is removed, the focus goes to the next.
+ * several in a list. When one is removed, the focus goes to the next, and to the
+ * list after the last one.
  *
  * @param props - what it says, its color, and what removes it
  * @returns the element around the label and the button
@@ -46,8 +47,15 @@ export function Chip(props: ChipProps): HTMLSpanElement {
         const all = queryAll("button.fui-chip-remove");
         const others = all.ok ? all.value.filter((other) => group(other.parentElement ?? other) === group(chip)) : [];
         const at = others.indexOf(e.currentTarget);
+        const around: HTMLElement[] = [];
+        for (let el = chip.parentElement; el; el = el.parentElement) around.push(el);
         onremove();
-        if (!chip.isConnected) (others[at + 1] ?? others[at - 1])?.focus();
+        if (chip.isConnected) return;
+        const next = others[at + 1] ?? others[at - 1] ?? around.find((el) => el.isConnected);
+        if (!next) return;
+        // The list, after its last chip: nothing else would say where people are
+        if (!(next instanceof HTMLButtonElement) && !next.hasAttribute("tabindex")) next.tabIndex = -1;
+        next.focus();
       },
     }, () => {
       Icon(CLOSE);

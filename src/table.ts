@@ -28,6 +28,8 @@ export interface TableProps<Row extends object> {
   readonly rows: readonly Row[] | (() => readonly Row[]);
   /** What it says without rows. Default `"Nothing to show"`. */
   readonly empty?: string;
+  /** What screen readers say when a press has sorted it. Default ``(header, direction) => `${header}: sorted ${direction}` ``. */
+  readonly sortLabel?: (header: string, direction: "ascending" | "descending") => string;
 }
 
 const words = /*#__PURE__*/ new Intl.Collator(undefined, { numeric: true });
@@ -49,7 +51,7 @@ const compare = (x: string | number, y: string | number): number => (typeof x ==
  * ```
  */
 export function Table<Row extends object>(props: TableProps<Row>): HTMLDivElement {
-  const { columns, rows, empty = "Nothing to show" } = props;
+  const { columns, rows, empty = "Nothing to show", sortLabel = (header, direction) => `${header}: sorted ${direction}` } = props;
   const id = newId("table");
   const at = columns.findIndex((c) => c.sorted !== undefined && c.sort !== undefined);
   const order = $({ column: at, down: columns[at]?.sorted === "descending" }, "column", "down");
@@ -68,7 +70,9 @@ export function Table<Row extends object>(props: TableProps<Row>): HTMLDivElemen
       .map(({ row }) => row);
   };
 
-  /** Whether it is wider than its box. Only then does Tab stop at it, for the arrow keys to scroll it. */
+  /** What a press did: few screen readers say it when `aria-sort` changes */
+  const told = $(Mut(""));
+  /** Whether it is wider than its box. Only then does Tab stop at it, for the arrow keys to scroll it */
   const scrolls = $(Mut(false));
 
   return div({ class: "fui-table-box", role: "group", ariaLabelledBy: id, tabIndex: $(() => (scrolls.value ? 0 : undefined)) }, (box) => {
@@ -91,6 +95,7 @@ export function Table<Row extends object>(props: TableProps<Row>): HTMLDivElemen
                   batch(() => {
                     order.down = order.column === column && !order.down;
                     order.column = column;
+                    told.value = sortLabel(header, order.down ? "descending" : "ascending");
                   });
                 },
               }, () => {
@@ -121,6 +126,7 @@ export function Table<Row extends object>(props: TableProps<Row>): HTMLDivElemen
         });
       });
     });
+    span({ class: "fui-hidden", role: "status", textContent: told });
     const sizes = new ResizeObserver(() => {
       // More than the pixel that rounding can make of it
       scrolls.value = box.scrollWidth > box.clientWidth + 1;

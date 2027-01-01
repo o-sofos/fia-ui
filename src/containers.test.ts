@@ -27,7 +27,7 @@ describe("Alert", () => {
       const region = view.get("[role=status]");
       expect(region.textContent).toBe("");
       open.value = true;
-      expect(region.textContent).toBe("Saved");
+      expect(region.textContent).toBe("Information: Saved");
       const close = view.get("button");
       expect(close.getAttribute("aria-label")).toBe("Close");
       close.focus();

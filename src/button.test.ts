@@ -48,7 +48,9 @@ describe("Button", () => {
     let presses = 0;
     const view = show({ label: "Save", loading, onclick: () => presses++ });
     const el = view.get("button");
-    expect(el.getAttribute("aria-busy")).toBe("true");
+    // Some screen readers skip what is busy
+    expect(el.hasAttribute("aria-busy")).toBe(false);
+    expect([el.getAttribute("aria-disabled"), view.get("[role=status]").textContent, el.contains(view.get("[role=status]"))]).toEqual(["true", "Loading", false]);
     expect(el.getAttribute("aria-disabled")).toBe("true");
     expect(el.hasAttribute("disabled")).toBe(false);
     expect(view.all(".fui-spinner")).toHaveLength(1);

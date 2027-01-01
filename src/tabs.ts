@@ -45,12 +45,14 @@ export function Tabs(props: TabsProps<string>): HTMLDivElement {
   const buttons: HTMLButtonElement[] = [];
   const panels: HTMLElement[] = [];
 
-  const onkeydown = (e: KeyboardEvent): void => {
+  const onkeydown = (e: KeyboardEvent & { readonly currentTarget: HTMLElement }): void => {
     const at = tabs.findIndex((t) => t.value === value.peek());
     const end = tabs.length - 1;
     let to: number;
-    if (e.key === "ArrowRight") to = at === end ? 0 : at + 1;
-    else if (e.key === "ArrowLeft") to = at <= 0 ? end : at - 1;
+    // Where text goes from right to left, so do the tabs
+    const [on, back] = getComputedStyle(e.currentTarget).direction === "rtl" ? ["ArrowLeft", "ArrowRight"] : ["ArrowRight", "ArrowLeft"];
+    if (e.key === on) to = at === end ? 0 : at + 1;
+    else if (e.key === back) to = at <= 0 ? end : at - 1;
     else if (e.key === "Home") to = 0;
     else if (e.key === "End") to = end;
     else return;
@@ -63,25 +65,26 @@ export function Tabs(props: TabsProps<string>): HTMLDivElement {
 
   return div({ class: "fui-tabs" }, () => {
     div({ class: "fui-tablist", role: "tablist", ariaLabel: props.label, onkeydown }, () => {
-      for (const tab of tabs) {
+      // Ids from the place and not the value, which can have spaces: an id can't
+      tabs.forEach((tab, i) => {
         buttons.push(
           button({
             type: "button",
             role: "tab",
-            id: `${id}-tab-${tab.value}`,
+            id: `${id}-tab-${i}`,
             class: "fui-tab",
             textContent: tab.label,
             ariaSelected: $(() => (value.value === tab.value ? "true" : "false")),
-            ariaControls: `${id}-panel-${tab.value}`,
+            ariaControls: `${id}-panel-${i}`,
             tabIndex: $(() => (value.value === tab.value ? 0 : -1)),
             onclick: () => (value.value = tab.value),
           }),
         );
-      }
+      });
     });
-    for (const tab of tabs) {
-      panels.push(div({ role: "tabpanel", id: `${id}-panel-${tab.value}`, class: "fui-tabpanel", ariaLabelledBy: `${id}-tab-${tab.value}`, tabIndex: 0, hidden: $(() => value.value !== tab.value) }, tab.content));
-    }
+    tabs.forEach((tab, i) => {
+      panels.push(div({ role: "tabpanel", id: `${id}-panel-${i}`, class: "fui-tabpanel", ariaLabelledBy: `${id}-tab-${i}`, tabIndex: 0, hidden: $(() => value.value !== tab.value) }, tab.content));
+    });
     // Something in a tab may go to another one, such as a "Next" button. It is hidden then, and can't keep the focus.
     $e(() => {
       const chosen = value.value;

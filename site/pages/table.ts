@@ -18,5 +18,6 @@ export const TABLE: ComponentPage = {
     columns: { type: "Column<Row>[]", required: true, text: "The columns: a `header` and a `cell` function, and maybe `sort`, `sorted` and `align`. At least one." },
     rows: { type: "Row[] | (() => Row[]) | Signal<Row[]>", required: true, text: "The rows, which are objects. With a function or a signal, as in `Each`, the table follows what it reads." },
     empty: { type: "string", initial: "\"Nothing to show\"", text: "What it says without rows." },
+    sortLabel: { type: "(header: string, direction: \"ascending\" | \"descending\") => string", text: "What screen readers say when a press has sorted it. Without it, \"Total: sorted ascending\"." },
   } satisfies PropsOf<TableProps<object>>,
 };

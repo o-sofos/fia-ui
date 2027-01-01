@@ -1,4 +1,4 @@
-import { $, Each, button, isSignal, li, nav, span, ul, type MaybeSignal, type WritableSignal } from "@fia/core";
+import { $, Each, Mut, button, isSignal, li, nav, span, ul, type MaybeSignal, type WritableSignal } from "@fia/core";
 import { Icon } from "./icon";
 
 /** What {@link Pagination} takes. */
@@ -13,7 +13,7 @@ export interface PaginationProps {
   readonly previousLabel?: string;
   /** What the arrow on is called. Default `"Next"`. */
   readonly nextLabel?: string;
-  /** What the button of a page is called. Default ``(n) => `Page ${n}` ``. */
+  /** What the button of a page is called, and what screen readers say when it is pressed. Default ``(n) => `Page ${n}` ``. */
   readonly pageLabel?: (page: number) => string;
 }
 
@@ -44,6 +44,12 @@ function shown(page: number, pages: number): readonly (number | Gap)[] {
  */
 export function Pagination(props: PaginationProps): HTMLElement {
   const { page, pages, label = "Pages", previousLabel = "Previous", nextLabel = "Next", pageLabel = (n) => `Page ${n}` } = props;
+  /** What a press did. The button that was pressed doesn't say it: "Next" stays "Next". */
+  const went = $(Mut(""));
+  const go = (to: number): void => {
+    page.value = to;
+    went.value = pageLabel(to);
+  };
   const last = $(() => (isSignal(pages) ? pages.value : pages));
 
   /** Not `disabled` at the ends, which would drop the focus of someone who just pressed it */
@@ -56,7 +62,7 @@ export function Pagination(props: PaginationProps): HTMLElement {
         ariaDisabled: $(() => (off.value ? "true" : undefined)),
         onclick: () => {
           if (off.peek()) return;
-          page.value += by;
+          go(page.peek() + by);
         },
       }, () => {
         Icon(by === -1 ? "m14.5 6-6 6 6 6" : "m9.5 6 6 6-6 6");
@@ -69,20 +75,26 @@ export function Pagination(props: PaginationProps): HTMLElement {
     ul(() => {
       step(-1, previousLabel);
       Each(() => shown(page.value, last.value), (item) => {
+        if (typeof item !== "number") {
+          // There is nothing to say about the pages left out: not an empty line in the list either
+          li({ ariaHidden: true }, () => {
+            span({ class: "fui-page-gap", textContent: "…" });
+          });
+          return;
+        }
         li(() => {
-          if (typeof item === "number") {
-            button({
-              type: "button",
-              class: "fui-page",
-              ariaLabel: pageLabel(item),
-              ariaCurrent: $(() => (page.value === item ? "page" : undefined)),
-              textContent: String(item),
-              onclick: () => (page.value = item),
-            });
-          } else span({ class: "fui-page-gap", ariaHidden: true, textContent: "…" });
+          button({
+            type: "button",
+            class: "fui-page",
+            ariaLabel: pageLabel(item),
+            ariaCurrent: $(() => (page.value === item ? "page" : undefined)),
+            textContent: String(item),
+            onclick: () => go(item),
+          });
         });
       });
       step(1, nextLabel);
     });
+    span({ class: "fui-hidden", role: "status", textContent: went });
   });
 }

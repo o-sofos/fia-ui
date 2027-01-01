@@ -1,4 +1,5 @@
-import { $, Show, isSignal, span, type MaybeSignal } from "@fia/core";
+import { $, Show, isSignal, queryAll, span, type MaybeSignal } from "@fia/core";
+import { newId } from "./ids";
 import type { Color } from "./types";
 
 /** What {@link Badge} takes. */
@@ -31,11 +32,19 @@ export interface BadgeProps {
 export function Badge(props: BadgeProps, children: () => void): HTMLSpanElement {
   const { count, label, max = 99, dot = false, color = "error" } = props;
   const many = $(() => (isSignal(count) ? count.value : count));
-  return span({ class: "fui-badge-host" }, () => {
+  const id = newId("badge");
+  return span({ class: "fui-badge-host" }, (host) => {
     children();
+    // Someone who gets to the button with Tab hears only the button: make the number part of what it says
+    const controls = queryAll("button, a[href], input, select, textarea, summary", host);
+    const control = controls.ok ? controls.value[0] : undefined;
+    if (control) {
+      const others = control.getAttribute("aria-describedby");
+      control.setAttribute("aria-describedby", others === null ? id : `${others} ${id}`);
+    }
     Show(() => many.value > 0, () => {
       span({ class: ["fui-badge", `fui-${color}`, dot ? "fui-badge-dot" : ""], ariaHidden: true, textContent: dot ? "" : $(() => (many.value > max ? `${max}+` : String(many.value))) });
-      span({ class: "fui-hidden", textContent: $(() => label(many.value)) });
     });
+    span({ id, class: "fui-hidden", textContent: $(() => (many.value > 0 ? label(many.value) : "")) });
   });
 }

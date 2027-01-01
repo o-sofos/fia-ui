@@ -1,4 +1,4 @@
-import { $, Each, Mut, Show, batch, div, input, label, li, onCleanup, p, span, ul, type MaybeSignal, type WritableSignal } from "@fia/core";
+import { $, Each, Mut, Show, batch, div, input, label, onCleanup, p, span, type MaybeSignal, type WritableSignal } from "@fia/core";
 import { closeOutside, float } from "./floating";
 import { newId } from "./ids";
 import { Messages, describedBy, invalid, type MessageProps } from "./messages";
@@ -14,6 +14,8 @@ export interface AutocompleteProps<T extends string> extends MessageProps, Keybo
   readonly options: readonly Option<T>[] | (() => readonly Option<T>[]);
   /** What the list says when nothing matches. Default `"No matches"`. */
   readonly empty?: string;
+  /** What screen readers say when the field is left and its text was no option, so that it goes. Default ``(text) => `${text} is not an option` ``. */
+  readonly goneLabel?: (text: string) => string;
   /** An example of what to type. It goes away while typing, so don't put instructions here. */
   readonly placeholder?: string;
   /** Its name in a form that is sent, which gets the value and not the label. */
@@ -42,13 +44,16 @@ const plain = (text: string): string => text.normalize("NFD").replace(/\p{M}/gu,
  */
 export function Autocomplete<T extends string>(props: AutocompleteProps<T>): HTMLDivElement;
 export function Autocomplete(props: AutocompleteProps<string>): HTMLDivElement {
-  const { value, options, empty = "No matches", placeholder, name, required = false, disabled = false, inputMode, enterKeyHint } = props;
+  const { value, options, empty = "No matches", goneLabel = (gone) => `${gone} is not an option`, placeholder, name, required = false, disabled = false, inputMode, enterKeyHint } = props;
   const id = newId("field");
   const open = $(Mut(false));
   /** What is being typed, until an option is chosen or the field is left */
   const typed = $(Mut<string | undefined>(undefined));
   /** The value of the option the arrow keys are at */
   const at = $(Mut<string | undefined>(undefined));
+
+  /** The text that went when the field was left */
+  const gone = $(Mut(""));
 
   const all = (): readonly Option<string>[] => (typeof options === "function" ? options() : options);
   const text = $(() => {
@@ -84,7 +89,10 @@ export function Autocomplete(props: AutocompleteProps<string>): HTMLDivElement {
     if (now !== undefined) {
       const same = plain(now) === "" ? undefined : all().find((o) => !o.disabled && plain(o.label) === plain(now));
       if (same) choose(same);
-      else typed.value = undefined;
+      else {
+        typed.value = undefined;
+        gone.value = now.trim();
+      }
     }
     close();
   };
@@ -116,6 +124,7 @@ export function Autocomplete(props: AutocompleteProps<string>): HTMLDivElement {
         const now = e.currentTarget.value;
         batch(() => {
           typed.value = now;
+          gone.value = "";
           if (now === "") value.value = undefined;
           open.value = true;
         });
@@ -155,31 +164,33 @@ export function Autocomplete(props: AutocompleteProps<string>): HTMLDivElement {
     if (name !== undefined) input({ type: "hidden", name, disabled, value: $(() => value.value ?? "") });
 
     const box = div({
+      id: `${id}-list`,
+      role: "listbox",
+      ariaLabel: props.label,
       class: "fui-floating fui-list-box",
       popover: "manual",
       hidden: $(() => !open.value),
       // A press in the list leaves the focus in the field
       onmousedown: (e) => e.preventDefault(),
     }, () => {
-      ul({ id: `${id}-list`, role: "listbox", class: "fui-list", ariaLabel: props.label }, () => {
-        Each(found, (option) => {
-          const line = li({
-            id: idOf(option.value),
-            role: "option",
-            class: { "fui-option": true, "fui-option-at": $(() => at.value === option.value) },
-            ariaSelected: $(() => (value.value === option.value ? "true" : "false")),
-            ariaDisabled: option.disabled ? "true" : "false",
-            textContent: option.label,
-            onclick: () => choose(option),
-          });
-          lines.set(option.value, line);
-          onCleanup(() => lines.delete(option.value));
+      Each(found, (option) => {
+        const line = div({
+          id: idOf(option.value),
+          role: "option",
+          class: { "fui-option": true, "fui-option-at": $(() => at.value === option.value) },
+          ariaSelected: $(() => (value.value === option.value ? "true" : "false")),
+          ariaDisabled: option.disabled ? "true" : "false",
+          textContent: option.label,
+          onclick: () => choose(option),
         });
+        lines.set(option.value, line);
+        onCleanup(() => lines.delete(option.value));
       });
-      Show(none, () => p({ class: "fui-list-empty", ariaHidden: true, textContent: empty }));
+      // A list without any line would be announced as an empty one. The arrow keys pass this by: it is none of the options.
+      Show(none, () => div({ role: "option", class: "fui-list-empty", ariaSelected: "false", ariaDisabled: "true", textContent: empty }));
     });
     // The list says it to those who see it. This is always on the page, so screen readers say it too.
-    p({ class: "fui-hidden", role: "status", textContent: $(() => (none.value ? empty : "")) });
+    p({ class: "fui-hidden", role: "status", textContent: $(() => (none.value ? empty : gone.value === "" ? "" : goneLabel(gone.value))) });
     Messages(id, props);
 
     float({ anchor: field, box, open, wide: true, most: 320 });

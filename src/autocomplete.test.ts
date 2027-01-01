@@ -98,7 +98,11 @@ describe("Autocomplete", () => {
   test("says when nothing matches", () => {
     const { view, field, list } = setup(undefined, { empty: "No such city" });
     fire.input(field, "x");
-    expect([list(), view.get("[role=status]").textContent]).toEqual([[], "No such city"]);
+    expect([list(), view.get("[role=status]").textContent]).toEqual([["No such city"], "No such city"]);
+    // It is no option: the keys don't get to it and a press does nothing
+    press(field, "ArrowDown");
+    fire.click(view.get("[role=option]"));
+    expect([field.hasAttribute("aria-activedescendant"), field.value]).toEqual([false, "x"]);
     expectAccessible(view);
     fire.input(field, "pa");
     expect(view.get("[role=status]").textContent).toBe("");

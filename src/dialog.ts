@@ -1,4 +1,5 @@
-import { div, h2, type WritableSignal } from "@fia/core";
+import { button, div, h2, type WritableSignal } from "@fia/core";
+import { CLOSE, Icon } from "./icon";
 import { newId } from "./ids";
 import { Modal } from "./modal";
 
@@ -8,8 +9,10 @@ export interface DialogProps {
   readonly title: string;
   /** Whether it is open. Closing it with Escape or a click outside turns it false. */
   readonly open: WritableSignal<boolean>;
-  /** Draws the buttons at the bottom. Put the one that changes nothing first: it gets the focus. */
+  /** Draws the buttons at the bottom. Put the one that changes nothing first: it gets the focus. Without them, the dialog has a button that closes it. */
   readonly actions?: () => void;
+  /** What that button is called. Default `"Close"`. */
+  readonly closeLabel?: string;
 }
 
 /**
@@ -31,13 +34,23 @@ export interface DialogProps {
  * ```
  */
 export function Dialog(props: DialogProps, children: () => void): HTMLDialogElement {
-  const { title, open, actions } = props;
+  const { title, open, actions, closeLabel = "Close" } = props;
   const id = newId("dialog");
   return Modal("fui-dialog", id, open, () => {
-    div({ class: "fui-dialog-box" }, () => {
+    let body: HTMLElement | undefined;
+    div({ class: actions ? "fui-dialog-box" : "fui-dialog-box fui-dialog-closable" }, () => {
       h2({ id, class: "fui-dialog-title", textContent: title });
-      div({ class: "fui-dialog-body" }, children);
-      if (actions) div({ class: "fui-dialog-actions" }, actions);
+      body = div({ id: `${id}-body`, class: "fui-dialog-body" }, children);
+      if (actions) {
+        div({ class: "fui-dialog-actions" }, actions);
+        return;
+      }
+      // Escape and a press outside aren't there for everyone, such as someone with a screen reader on a phone.
+      // Last, so that a field in the dialog gets the focus first.
+      button({ type: "button", class: "fui-close", ariaLabel: closeLabel, onclick: () => (open.value = false) }, () => {
+        Icon(CLOSE);
+      });
     });
+    return body;
   });
 }
