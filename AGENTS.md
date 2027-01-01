@@ -8,6 +8,15 @@
 - Use the browser's own element where there is one (`dialog`, `details`, `select`, `input`).
 - All CSS is the string in `src/styles.ts`. Classes start with `fui-`, colors are `--fui-*` properties with `light-dark()`.
 - Ids come from `newId()` in `src/ids.ts`.
+- What opens next to a control (Menu, Tooltip, Autocomplete) goes through `float()` in `src/floating.ts`, and what covers the page (Dialog, Drawer) through `Modal()` in `src/modal.ts`. A test's DOM has no popovers and no layout: bind `hidden` too, and look at the placement in a real browser.
+- A box on the top layer isn't part of its parent's `:hover`: ask the box itself.
+- Accessibility tools find the obvious part only. For a new or changed component, also check by hand:
+  - what a press changes elsewhere is said in a `role="status"` that is always on the page (Pagination, Table, a loading Button). Not with `aria-busy`: some screen readers skip what is busy.
+  - what disappears gives its focus to something that stays (Chip, Snackbar, Tabs).
+  - a modal dialog makes the rest of the page dead, also what is on the top layer: a Snackbar moves into it.
+  - forced colors (`forcedColors: "active"` in Playwright): transparent borders get a color and fields lose their background, so shapes drawn with them need a rule at the end of `styles.ts`.
+  - a finger gets 44 px (`pointer: coarse`), and sizes around text are in `rem`.
+- Pass a `disabled` signal on as it is. Wrapped in a computed of its own, `fia-analyzer` (0.22) takes the button for one that is always disabled and reports W219.
 - A generic component (`Select`, `RadioGroup`, `Tabs`) has a generic overload and a body for `string`: Fia's types don't let a generic body write its signal.
 - A new component needs tests, demos in `site/demos/<slug>/`, a page in `site/pages/<slug>.ts` listed in `site/pages/index.ts`, and a picture in `site/ui/pictures.ts`. The props table must have every prop, or it doesn't compile.
 - Demos show their own source, so write them the way an app should.

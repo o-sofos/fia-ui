@@ -20,7 +20,7 @@ export const SELECT: ComponentPage = {
     helper: { type: "string", text: "Help that is always there, such as the format to use." },
     error: { type: "string | Signal<string>", text: "What is wrong, as a sentence. Empty while nothing is." },
     name: { type: "string", text: "Its name in a form that is sent." },
-    required: { type: "boolean", initial: "false", text: "Whether something has to be chosen. The label shows a star." },
+    required: { type: "boolean", initial: "false", text: "Whether something has to be chosen. The label shows a star: say once in the form what it means." },
     disabled: { type: "boolean | Signal<boolean>", initial: "false", text: "Whether it can't be changed now." },
   } satisfies PropsOf<SelectProps<string>>,
 };

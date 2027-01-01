@@ -1,4 +1,4 @@
-import { $, Show, button, isSignal, span, type MaybeSignal, type Signal } from "@fia/core";
+import { $, Show, button, span, type MaybeSignal, type Signal } from "@fia/core";
 import type { Color, Size } from "./types";
 
 /** What {@link Button} takes. */
@@ -19,6 +19,8 @@ export interface ButtonProps {
   readonly disabled?: MaybeSignal<boolean>;
   /** While true it shows a spinner and ignores presses, and keeps the focus. */
   readonly loading?: Signal<boolean>;
+  /** What screen readers say when `loading` turns true. Default `"Loading"`. */
+  readonly loadingLabel?: string;
   /** Draws an icon before the label. The icon is decoration: give it `ariaHidden: true`. */
   readonly startIcon?: () => void;
   /** Draws an icon after the label. */
@@ -40,16 +42,15 @@ export interface ButtonProps {
  * ```
  */
 export function Button(props: ButtonProps): HTMLButtonElement {
-  const { label, onclick, variant = "contained", color = "primary", size = "medium", type = "button", disabled = false, loading, startIcon, endIcon, fullWidth = false } = props;
+  const { label, onclick, variant = "contained", color = "primary", size = "medium", type = "button", disabled = false, loading, loadingLabel = "Loading", startIcon, endIcon, fullWidth = false } = props;
   const busy = $(() => (loading?.value ? "true" : undefined));
-  return button(
+  const pressed = button(
     {
       type,
       class: ["fui-button", `fui-button-${variant}`, `fui-button-${size}`, `fui-${color}`, fullWidth ? "fui-button-wide" : ""],
-      disabled: isSignal(disabled) ? $(() => disabled.value) : disabled,
-      // Not `disabled`, which would drop the focus of someone who just pressed it
+      disabled,
+      // Not `disabled`, which would drop the focus of someone who just pressed it. Not `ariaBusy` either: some screen readers skip what is busy.
       ariaDisabled: busy,
-      ariaBusy: busy,
       onclick: (e) => {
         if (loading && loading.peek()) {
           e.preventDefault();
@@ -65,4 +66,7 @@ export function Button(props: ButtonProps): HTMLButtonElement {
       endIcon?.();
     },
   );
+  // Next to the button: inside, it would be part of its name. Always on the page: screen readers say only what changes inside it.
+  if (loading) span({ class: "fui-hidden", role: "status", textContent: $(() => (loading.value ? loadingLabel : "")) });
+  return pressed;
 }

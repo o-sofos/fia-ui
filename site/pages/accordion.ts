@@ -16,6 +16,7 @@ export const ACCORDION: ComponentPage = {
   props: {
     title: { type: "string", required: true, text: "The line that is always there." },
     open: { type: "boolean | WritableSignal<boolean>", initial: "false", text: "Whether the rest shows: how it starts, or a signal to follow and change." },
+    level: { type: "2 | 3 | 4", text: "Makes the title a heading, so that screen readers find it among the headings." },
     group: { type: "string", text: "Accordions with the same group open one at a time." },
   } satisfies PropsOf<AccordionProps>,
 };

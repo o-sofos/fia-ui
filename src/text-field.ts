@@ -1,9 +1,10 @@
 import { div, input, label, span, textarea, type MaybeSignal, type WritableSignal } from "@fia/core";
 import { newId } from "./ids";
 import { Messages, describedBy, invalid, type MessageProps } from "./messages";
+import type { KeyboardProps } from "./types";
 
 /** What {@link TextField} takes. */
-export interface TextFieldProps extends MessageProps {
+export interface TextFieldProps extends MessageProps, KeyboardProps {
   /** What to type here. It stays visible, and is the field's name for screen readers. */
   readonly label: string;
   /** The text. The field shows it, and writes what is typed to it. */
@@ -37,7 +38,7 @@ export interface TextFieldProps extends MessageProps {
  * ```
  */
 export function TextField(props: TextFieldProps): HTMLDivElement {
-  const { value, type = "text", rows, placeholder, autocomplete, name, required = false, disabled = false } = props;
+  const { value, type = "text", rows, placeholder, autocomplete, inputMode, enterKeyHint, name, required = false, disabled = false } = props;
   const id = newId("field");
   const shared = {
     id,
@@ -50,6 +51,8 @@ export function TextField(props: TextFieldProps): HTMLDivElement {
     ...(name === undefined ? {} : { name }),
     ...(placeholder === undefined ? {} : { placeholder }),
     ...(autocomplete === undefined ? {} : { autocomplete }),
+    ...(inputMode === undefined ? {} : { inputMode }),
+    ...(enterKeyHint === undefined ? {} : { enterKeyHint }),
   };
   return div({ class: "fui-field" }, () => {
     label({ class: "fui-label", htmlFor: id }, () => {
