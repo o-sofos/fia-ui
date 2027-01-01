@@ -23,6 +23,8 @@ export interface ComponentPage {
   readonly intro: string;
   readonly sections: readonly Section[];
   readonly props: Readonly<Record<string, PropDoc>>;
+  /** What comes with it, such as the items of a list */
+  readonly also?: readonly { readonly name: string; readonly props: Readonly<Record<string, PropDoc>> }[];
 }
 
 /** Every prop, or it doesn't compile: a table can't miss one or keep one that is gone. */

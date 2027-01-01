@@ -53,6 +53,7 @@ const CSS = `
   font-size: 0.94rem;
   font-weight: 600;
   line-height: 1.4;
+  text-decoration: none;
   cursor: pointer;
   transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
 }
@@ -405,11 +406,158 @@ th[aria-sort="none"] .fui-table-arrow { opacity: 0.55; }
 th[aria-sort="ascending"] .fui-table-arrow::after, th[aria-sort="descending"] .fui-table-arrow::before { visibility: hidden; }
 th[aria-sort="ascending"] .fui-table-sort, th[aria-sort="descending"] .fui-table-sort { color: var(--fui-primary-strong); }
 
+/* Number Field: one box of a button, the number and a button */
+
+.fui-number { display: flex; max-width: 200px; margin-top: 6px; }
+.fui-number .fui-number-input { flex: 1; min-width: 0; margin: 0; border-radius: 0; text-align: center; font-variant-numeric: tabular-nums; appearance: textfield; }
+.fui-number-input:focus-visible { position: relative; z-index: 1; }
+.fui-number-input::-webkit-inner-spin-button, .fui-number-input::-webkit-outer-spin-button { appearance: none; margin: 0; }
+.fui-number-step { flex: none; box-sizing: border-box; display: grid; place-items: center; width: 42px; padding: 0; border: 1px solid var(--fui-edge); background: var(--fui-bg); color: var(--fui-text); cursor: pointer; }
+.fui-number-step:first-child { border-inline-end: 0; border-start-start-radius: var(--fui-radius); border-end-start-radius: var(--fui-radius); }
+.fui-number-step:last-child { border-inline-start: 0; border-start-end-radius: var(--fui-radius); border-end-end-radius: var(--fui-radius); }
+.fui-number-step:hover { background: var(--fui-bg-mute); }
+.fui-number-step:focus-visible { position: relative; z-index: 1; outline: 2px solid var(--fui-primary); outline-offset: 0; }
+.fui-number-step:disabled, .fui-number-step[aria-disabled="true"] { background: var(--fui-bg-mute); color: var(--fui-edge); cursor: not-allowed; }
+.fui-number-step:disabled { border-color: var(--fui-border); }
+
+/* Toggle Button: filled while it is on, which doesn't need an eye for colors */
+
+.fui-toggle { position: relative; border-color: var(--fui-edge); background: transparent; color: var(--fui-text); }
+.fui-toggle:hover { background: var(--fui-bg-mute); }
+.fui-toggle[aria-pressed="true"], .fui-toggle:has(:checked) { border-color: var(--fui-primary); background: var(--fui-primary); color: var(--fui-on); }
+.fui-toggle[aria-pressed="true"]:hover, .fui-toggle:has(:checked):hover { border-color: var(--fui-primary-strong); background: var(--fui-primary-strong); }
+.fui-toggle:disabled, .fui-toggle:has(:disabled) { border-color: var(--fui-border); background: transparent; color: var(--fui-edge); cursor: not-allowed; }
+.fui-toggle[aria-pressed="true"]:disabled, .fui-toggle:has(:checked:disabled) { border-color: var(--fui-edge); background: var(--fui-bg-mute); }
+.fui-toggle-label { margin-bottom: 6px; }
+.fui-toggles { display: inline-flex; flex-wrap: wrap; }
+.fui-toggles > .fui-toggle { border-radius: 0; }
+.fui-toggles > .fui-toggle + .fui-toggle { margin-inline-start: -1px; }
+.fui-toggles > .fui-toggle:first-child { border-start-start-radius: var(--fui-radius); border-end-start-radius: var(--fui-radius); }
+.fui-toggles > .fui-toggle:last-child { border-start-end-radius: var(--fui-radius); border-end-end-radius: var(--fui-radius); }
+/* Over all of its button, so that a finger that looks for it finds it there */
+.fui-toggle-radio { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+.fui-toggle:has(:focus-visible) { z-index: 1; outline: 2px solid var(--fui-primary); outline-offset: 2px; }
+
+/* List */
+
+/* An empty bullet and not none: without bullets, Safari no longer says that it is a list */
+.fui-list { box-sizing: border-box; width: 100%; margin: 0; padding: 0; list-style: ""; color: var(--fui-text); line-height: 1.45; }
+.fui-item { display: flex; align-items: center; gap: 8px; }
+.fui-list-lines > .fui-item + .fui-item { border-top: 1px solid var(--fui-border); }
+.fui-item-body { box-sizing: border-box; flex: 1; display: flex; align-items: center; gap: 14px; min-width: 0; min-height: 44px; padding: 8px 12px; color: inherit; font: inherit; line-height: inherit; text-align: start; text-decoration: none; }
+.fui-item-press { border: 0; border-radius: var(--fui-radius); background: none; cursor: pointer; }
+.fui-item-press:hover { background: var(--fui-bg-mute); }
+.fui-item-press:focus-visible { outline: 2px solid var(--fui-primary); outline-offset: -2px; }
+.fui-item-press[aria-current] { background: var(--fui-primary-soft); color: var(--fui-primary-strong); }
+.fui-item-press[aria-current] .fui-item-label { font-weight: 700; }
+.fui-item-press:disabled { background: none; color: var(--fui-edge); cursor: not-allowed; }
+.fui-item-start { flex: none; display: grid; place-items: center; }
+.fui-item-words { flex: 1; display: grid; min-width: 0; overflow-wrap: anywhere; }
+.fui-item-label { font-weight: 500; }
+.fui-item-text { color: var(--fui-text-2); font-size: 0.88rem; }
+.fui-item-press:disabled .fui-item-text { color: inherit; }
+.fui-item-end { flex: none; display: flex; align-items: center; gap: 8px; padding-inline-end: 12px; }
+
+/* Divider */
+
+.fui-divider { box-sizing: border-box; width: 100%; height: 0; margin: 16px 0; border: 0; border-top: 1px solid var(--fui-border); color: var(--fui-text-2); }
+.fui-divider-vertical { align-self: stretch; width: 0; height: auto; min-height: 1em; margin: 0 4px; border-top: 0; border-left: 1px solid var(--fui-border); }
+.fui-divider-words { display: flex; align-items: center; gap: 14px; height: auto; border: 0; font-size: 0.9rem; line-height: 1.4; }
+.fui-divider-words::before, .fui-divider-words::after { content: ""; flex: 1; min-width: 16px; border-top: 1px solid var(--fui-border); }
+.fui-divider-vertical.fui-divider-words { flex-direction: column; gap: 6px; width: auto; }
+.fui-divider-vertical.fui-divider-words::before, .fui-divider-vertical.fui-divider-words::after { min-width: 0; min-height: 8px; border-top: 0; border-left: 1px solid var(--fui-border); }
+
+/* Skeleton */
+
+.fui-skeleton { width: 100%; }
+.fui-bones { display: grid; gap: 12px; animation: fui-breathe 1.8s ease-in-out infinite; }
+@keyframes fui-breathe { 50% { opacity: 0.5; } }
+.fui-bone { border-radius: 6px; background: var(--fui-border); }
+.fui-bone-line { height: 0.8rem; }
+.fui-bone-line:last-child:not(:first-child) { width: 60%; }
+.fui-bone-title { width: 45%; height: 1.2rem; }
+.fui-bone-round { flex: none; width: 2.5rem; height: 2.5rem; border-radius: 50%; }
+.fui-bone-picture { height: 10rem; border-radius: 12px; }
+.fui-bones-row { display: flex; align-items: center; gap: 14px; padding: 2px 12px; }
+.fui-bones-words { flex: 1; display: grid; gap: 10px; }
+.fui-bones-card { max-width: 360px; }
+.fui-bones-card > .fui-bones-words { padding: 4px 16px 16px; }
+
+/* Link */
+
+/* The padding makes it high enough to press, and doesn't move the lines around it */
+.fui-link { padding: 4px 0; border-radius: 4px; color: var(--c-strong); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.fui-link:hover { text-decoration-thickness: 2px; }
+.fui-link:focus-visible { outline: 2px solid var(--fui-primary); outline-offset: 2px; }
+.fui-link > .fui-icon { width: 0.9em; height: 0.9em; margin-inline-start: 3px; vertical-align: -0.08em; }
+
+/* Stepper */
+
+.fui-stepper { position: relative; container-type: inline-size; width: 100%; color: var(--fui-text); }
+.fui-steps { display: flex; margin: 0; padding: 0; list-style: none; }
+.fui-step { position: relative; flex: 1 1 0; min-width: 0; }
+.fui-step-body { position: relative; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; padding: 4px; border: 0; border-radius: var(--fui-radius); background: none; color: inherit; font: inherit; line-height: 1.35; text-align: center; }
+button.fui-step-body { cursor: pointer; }
+button.fui-step-body[aria-disabled="true"] { cursor: default; }
+button.fui-step-body:focus-visible { outline: 2px solid var(--fui-primary); outline-offset: 0; }
+.fui-step-done button.fui-step-body:hover .fui-step-label { text-decoration: underline; text-underline-offset: 3px; }
+.fui-step-mark { flex: none; box-sizing: border-box; display: grid; place-items: center; width: 2rem; height: 2rem; border: 2px solid var(--fui-edge); border-radius: 50%; background: var(--fui-bg); color: var(--fui-text-2); font-size: 0.9rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.fui-step-mark > .fui-icon { display: none; width: 1.15rem; height: 1.15rem; stroke-width: 3; }
+.fui-step-done .fui-step-mark > .fui-icon { display: block; }
+.fui-step-done .fui-step-number { display: none; }
+.fui-step-done .fui-step-mark { border-color: var(--fui-primary); color: var(--fui-primary-strong); }
+.fui-step-body[aria-current] .fui-step-mark { border-color: var(--fui-primary); background: var(--fui-primary); color: var(--fui-on); }
+.fui-step-words { display: grid; min-width: 0; overflow-wrap: anywhere; }
+.fui-step-label { font-size: 0.92rem; font-weight: 500; color: var(--fui-text-2); }
+.fui-step-done .fui-step-label { color: var(--fui-text); }
+.fui-step-body[aria-current] .fui-step-label { font-weight: 700; color: var(--fui-text); }
+.fui-step-text { font-size: 0.84rem; color: var(--fui-text-2); }
+/* The line to the step before */
+.fui-step + .fui-step::before { content: ""; position: absolute; top: calc(4px + 1rem - 1px); inset-inline: calc(-50% + 1rem + 8px) calc(50% + 1rem + 8px); height: 2px; background: var(--fui-border); }
+.fui-step-done + .fui-step::before { background: var(--fui-primary); }
+.fui-stepper-vertical .fui-steps { flex-direction: column; gap: 20px; }
+.fui-stepper-vertical .fui-step { flex: none; }
+.fui-stepper-vertical .fui-step-body { flex-direction: row; gap: 12px; text-align: start; }
+.fui-stepper-vertical .fui-step + .fui-step::before { top: -20px; inset-inline: calc(4px + 1rem - 1px) auto; width: 2px; height: 20px; }
+/* Where the words have no room next to each other */
+@container (max-width: 440px) {
+  .fui-steps { flex-direction: column; gap: 20px; }
+  .fui-step { flex: none; }
+  .fui-step-body { flex-direction: row; gap: 12px; text-align: start; }
+  .fui-step + .fui-step::before { top: -20px; inset-inline: calc(4px + 1rem - 1px) auto; width: 2px; height: 20px; }
+}
+
+/* App Bar */
+
+.fui-bar { box-sizing: border-box; container-type: inline-size; width: 100%; border-bottom: 1px solid var(--fui-border); background: var(--fui-bg); color: var(--fui-text); }
+.fui-bar-sticky { position: sticky; top: 0; z-index: 100; }
+/* What the focus or a link goes to isn't under it */
+:where(html:has(.fui-bar-sticky)) { scroll-padding-top: 5rem; }
+.fui-bar-row { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 20px; box-sizing: border-box; }
+.fui-bar-title { display: inline-flex; align-items: center; gap: 10px; min-height: 32px; border-radius: 6px; color: var(--fui-text); font-size: 1.1rem; font-weight: 700; line-height: 1.3; text-decoration: none; }
+.fui-bar-links > ul, .fui-bar-pages > ul { display: flex; margin: 0; padding: 0; list-style: none; }
+.fui-bar-links { margin-inline-start: 12px; }
+.fui-bar-links > ul { gap: 4px; }
+.fui-bar-pages > ul { flex-direction: column; gap: 2px; margin: 0 -10px; }
+.fui-bar-link { box-sizing: border-box; display: flex; align-items: center; min-height: 40px; padding: 6px 12px; border-radius: var(--fui-radius); color: var(--fui-text-2); font-size: 0.95rem; font-weight: 600; line-height: 1.4; text-decoration: none; }
+.fui-bar-link:hover { background: var(--fui-bg-mute); color: var(--fui-text); }
+.fui-bar-link[aria-current] { color: var(--fui-primary-strong); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px; }
+.fui-bar-title:focus-visible, .fui-bar-link:focus-visible, .fui-bar-menu:focus-visible { outline: 2px solid var(--fui-primary); outline-offset: 0; }
+.fui-bar-actions { display: flex; align-items: center; gap: 8px; margin-inline-start: auto; }
+.fui-bar-menu { flex: none; display: none; place-items: center; width: 44px; height: 44px; margin-inline-start: -8px; padding: 0; border: 0; border-radius: var(--fui-radius); background: none; color: var(--fui-text); cursor: pointer; }
+.fui-bar-menu:hover { background: var(--fui-bg-mute); }
+@container (max-width: 600px) {
+  .fui-bar-menu { display: grid; }
+  .fui-bar-row { gap: 6px; padding: 8px 12px; }
+  .fui-bar-actions { gap: 4px; }
+  .fui-bar-row > .fui-bar-links { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .fui-button, .fui-input, .fui-check, .fui-radio, .fui-switch-track, .fui-switch-track::before, .fui-accordion-title::after { transition: none; }
   .fui-spinner, .fui-progress:indeterminate, .fui-progress-ring:not([aria-valuenow]) { animation-duration: 3s; }
   .fui-progress-part, .fui-progress::-webkit-progress-value { transition: none; }
-  .fui-drawer[open], .fui-snackbar { animation: none; }
+  .fui-drawer[open], .fui-snackbar, .fui-bones { animation: none; }
 }
 
 /* Windows' high contrast takes backgrounds away: draw what they showed */
@@ -446,13 +594,24 @@ th[aria-sort="ascending"] .fui-table-sort, th[aria-sort="descending"] .fui-table
   .fui-slider:disabled { --fui-primary: GrayText; opacity: 1; }
   .fui-progress-round { --fui-primary: Highlight; --fui-border: Canvas; }
   .fui-badge-dot { forced-color-adjust: none; background: Highlight; }
+  .fui-toggle { border-color: ButtonText; }
+  .fui-toggle[aria-pressed="true"], .fui-toggle:has(:checked) { forced-color-adjust: none; border-color: Highlight; background: Highlight; color: HighlightText; }
+  .fui-toggle:has(:focus-visible) { outline-color: CanvasText; }
+  .fui-toggle:disabled, .fui-toggle:has(:disabled) { border-color: GrayText; color: GrayText; }
+  .fui-number-step[aria-disabled="true"] { color: GrayText; }
+  .fui-item-press[aria-current] { outline: 1px solid Highlight; outline-offset: -1px; }
+  .fui-item-press:focus-visible { outline: 2px solid Highlight; }
+  .fui-bone { border: 1px solid GrayText; }
+  .fui-step-body[aria-current] .fui-step-mark { forced-color-adjust: none; border-color: Highlight; background: Highlight; color: HighlightText; }
+  .fui-step + .fui-step::before { background: CanvasText; }
 }
 
 /* A finger, or a hand that isn't steady, needs more than a mouse does */
 @media (pointer: coarse) {
-  .fui-button, .fui-button-small, .fui-input, .fui-choice, .fui-switch, .fui-menu-item, .fui-option, .fui-page, .fui-page-gap, .fui-tab, .fui-table-sort, .fui-snackbar-action { min-height: 44px; }
+  .fui-button, .fui-button-small, .fui-input, .fui-choice, .fui-switch, .fui-menu-item, .fui-option, .fui-page, .fui-page-gap, .fui-tab, .fui-table-sort, .fui-snackbar-action, .fui-bar-link, .fui-bar-title, .fui-step-body { min-height: 44px; }
   .fui-button-icon, .fui-button-icon.fui-button-small { width: 44px; }
   .fui-slider { height: 44px; }
+  .fui-number-step { width: 48px; }
   .fui-alert > .fui-close, .fui-snackbar .fui-close, .fui-drawer-head .fui-close, .fui-dialog-closable > .fui-close { width: 44px; height: 44px; }
   .fui-alert > .fui-close { margin: -10px -12px -10px 0; }
   .fui-dialog-closable > .fui-close { top: 16px; right: 12px; }

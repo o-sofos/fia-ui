@@ -32,8 +32,8 @@ function Demo(s: Section) {
   });
 }
 
-function Props(props: Readonly<Record<string, PropDoc>>) {
-  return div({ class: "table", tabIndex: 0, role: "group", ariaLabel: "Props" }, () => {
+function Props(props: Readonly<Record<string, PropDoc>>, label = "Props") {
+  return div({ class: "table", tabIndex: 0, role: "group", ariaLabel: label }, () => {
     table(() => {
       thead(() => {
         tr(() => {
@@ -65,10 +65,12 @@ function Props(props: Readonly<Record<string, PropDoc>>) {
 }
 
 export function ComponentView(page: ComponentPage) {
+  const name = page.name.replace(" ", "");
+  const also = (page.also ?? []).map((other) => ({ ...other, id: `props-${other.name.toLowerCase()}`, title: `Props of ${other.name}` }));
   main({ class: "page" }, () => {
     h1(page.name);
     p({ class: "intro", textContent: page.intro });
-    Code(`import { ${page.name.replace(" ", "")} } from "@fia/ui";`, "Import");
+    Code(`import { ${[name, ...also.map((other) => other.name)].join(", ")} } from "@fia/ui";`, "Import");
     for (const s of page.sections) {
       section(() => {
         h2({ id: s.id, textContent: s.title });
@@ -80,6 +82,12 @@ export function ComponentView(page: ComponentPage) {
       h2({ id: "props", textContent: "Props" });
       Props(page.props);
     });
+    for (const other of also) {
+      section(() => {
+        h2({ id: other.id, textContent: other.title });
+        Props(other.props, other.title);
+      });
+    }
   });
-  Contents(page.slug, [...page.sections, { id: "props", title: "Props" }]);
+  Contents(page.slug, [...page.sections, { id: "props", title: "Props" }, ...also]);
 }
