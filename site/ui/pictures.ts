@@ -1,9 +1,12 @@
 /** The pictures on the front page's cards: the components themselves, to look at. */
 
 import { $, Mut, div, p } from "@fia/core";
-import { Accordion, Alert, Button, Card, Checkbox, RadioGroup, Select, Slider, Switch, Tabs, TextField } from "@fia/ui";
+import { Accordion, Alert, Autocomplete, Avatar, Badge, Breadcrumbs, Button, Card, Checkbox, Chip, Pagination, Progress, RadioGroup, Select, Slider, Switch, Table, Tabs, TextField } from "@fia/ui";
 
 export const PICTURES: Readonly<Record<string, () => void>> = {
+  autocomplete: () => {
+    Autocomplete({ label: "City", value: $(Mut<"lis" | undefined>("lis")), options: [{ value: "lis", label: "Lisbon" }] });
+  },
   button: () => {
     Button({ label: "Save", onclick: () => {} });
   },
@@ -30,6 +33,59 @@ export const PICTURES: Readonly<Record<string, () => void>> = {
   },
   "text-field": () => {
     TextField({ label: "Your name", value: $(Mut("Ada")), autocomplete: "name" });
+  },
+  avatar: () => {
+    div({ class: "in-a-row" }, () => {
+      for (const name of ["Ada Lovelace", "Grace Hopper", "Alan Turing"]) Avatar({ name });
+    });
+  },
+  badge: () => {
+    Badge({ count: 3, label: (n) => `${n} unread messages` }, () => Button({ label: "Inbox", variant: "outlined", onclick: () => {} }));
+  },
+  chip: () => {
+    div({ class: "in-a-row" }, () => {
+      Chip({ label: "Paid", color: "success" });
+      Chip({ label: "Vegan", color: "primary", onremove: () => {} });
+    });
+  },
+  progress: () => {
+    Progress({ label: "Uploading", value: 60 });
+  },
+  breadcrumbs: () => {
+    Breadcrumbs({ pages: [{ label: "Shop", href: "#/breadcrumbs" }], current: "Lamps" });
+  },
+  pagination: () => {
+    Pagination({ page: $(Mut(2)), pages: 3 });
+  },
+  table: () => {
+    div({ class: "full" }, () => {
+      Table({ caption: "Trains", rows: [{ to: "Porto", at: "09:30" }, { to: "Faro", at: "10:02" }], columns: [{ header: "To", cell: (t) => t.to }, { header: "Leaves", cell: (t) => t.at, align: "end" }] });
+    });
+  },
+  // Real ones open over the page, so these are drawn
+  tooltip: () => {
+    div({ class: "tooltip-picture" }, () => {
+      p({ class: "tooltip-picture-text", textContent: "Anyone can see it" });
+      Button({ label: "Share", onclick: () => {} });
+    });
+  },
+  snackbar: () => {
+    div({ class: "snackbar-picture" }, () => {
+      p("Photo deleted.");
+      p("Undo");
+    });
+  },
+  drawer: () => {
+    div({ class: "drawer-picture" }, () => {
+      div({ class: "drawer-picture-panel" }, () => {
+        for (const line of ["Inbox", "Sent", "Drafts"]) p(line);
+      });
+    });
+  },
+  menu: () => {
+    div({ class: "menu-picture" }, () => {
+      for (const line of ["Rename", "Copy", "Delete"]) p(line);
+    });
   },
   alert: () => {
     Alert({ severity: "success", text: "Changes saved." });

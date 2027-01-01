@@ -1,5 +1,6 @@
-import { $e, dialog, div, h2, type WritableSignal } from "@fia/core";
+import { div, h2, type WritableSignal } from "@fia/core";
 import { newId } from "./ids";
+import { Modal } from "./modal";
 
 /** What {@link Dialog} takes. */
 export interface DialogProps {
@@ -32,29 +33,11 @@ export interface DialogProps {
 export function Dialog(props: DialogProps, children: () => void): HTMLDialogElement {
   const { title, open, actions } = props;
   const id = newId("dialog");
-  return dialog(
-    {
-      class: "fui-dialog",
-      ariaLabelledBy: id,
-      onclose: () => (open.value = false),
-      onclick: (e) => {
-        // The dialog itself is only around its content: a click on it is one on the backdrop
-        if (e.target === e.currentTarget) open.value = false;
-      },
-    },
-    (el, onMount) => {
-      div({ class: "fui-dialog-box" }, () => {
-        h2({ id, class: "fui-dialog-title", textContent: title });
-        div({ class: "fui-dialog-body" }, children);
-        if (actions) div({ class: "fui-dialog-actions" }, actions);
-      });
-      // showModal() needs it on the page
-      onMount(() => {
-        $e(() => {
-          if (open.value && !el.open) el.showModal();
-          else if (!open.value && el.open) el.close();
-        });
-      });
-    },
-  );
+  return Modal("fui-dialog", id, open, () => {
+    div({ class: "fui-dialog-box" }, () => {
+      h2({ id, class: "fui-dialog-title", textContent: title });
+      div({ class: "fui-dialog-body" }, children);
+      if (actions) div({ class: "fui-dialog-actions" }, actions);
+    });
+  });
 }

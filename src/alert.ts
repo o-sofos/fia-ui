@@ -1,4 +1,5 @@
-import { Show, button, div, p, svg, svgPath, type MaybeSignal, type WritableSignal } from "@fia/core";
+import { Show, button, div, p, type MaybeSignal, type WritableSignal } from "@fia/core";
+import { CLOSE, Icon } from "./icon";
 
 /** What kind of message an {@link Alert} is. */
 export type Severity = "info" | "success" | "warning" | "error";
@@ -23,11 +24,6 @@ const ICONS: Readonly<Record<Severity, string>> = {
   warning: "M12 4 2.8 20h18.4L12 4ZM12 10v4.5M12 17.2h.01",
   error: "M8 3h8l5 5v8l-5 5H8l-5-5V8l5-5ZM12 8v5M12 16.2h.01",
 };
-
-const Icon = (d: string) =>
-  svg({ class: "fui-icon", ariaHidden: true, width: 20, height: 20, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" }, () => {
-    svgPath({ d });
-  });
 
 /**
  * A message in the page: how something went, or what to know first. When
@@ -59,7 +55,7 @@ export function Alert(props: AlertProps): HTMLDivElement {
             // The button is gone: stay where it was
             region.focus();
           } }, () => {
-            Icon("M18 6 6 18M6 6l12 12");
+            Icon(CLOSE);
           });
         }
       });

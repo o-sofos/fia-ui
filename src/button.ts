@@ -1,4 +1,4 @@
-import { $, Show, button, isSignal, span, type MaybeSignal, type Signal } from "@fia/core";
+import { $, Show, button, span, type MaybeSignal, type Signal } from "@fia/core";
 import type { Color, Size } from "./types";
 
 /** What {@link Button} takes. */
@@ -46,7 +46,7 @@ export function Button(props: ButtonProps): HTMLButtonElement {
     {
       type,
       class: ["fui-button", `fui-button-${variant}`, `fui-button-${size}`, `fui-${color}`, fullWidth ? "fui-button-wide" : ""],
-      disabled: isSignal(disabled) ? $(() => disabled.value) : disabled,
+      disabled,
       // Not `disabled`, which would drop the focus of someone who just pressed it
       ariaDisabled: busy,
       ariaBusy: busy,

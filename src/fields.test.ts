@@ -53,6 +53,19 @@ describe("TextField", () => {
     view.dispose();
   });
 
+  test("says which keyboard a phone shows, only when asked to", () => {
+    const view = show(() => {
+      TextField({ label: "Code", value: $(Mut("")), inputMode: "numeric", enterKeyHint: "done", autocomplete: "one-time-code" });
+      TextField({ label: "Note", value: $(Mut("")), rows: 2, enterKeyHint: "enter" });
+      TextField({ label: "Email", value: $(Mut("")), type: "email", autocomplete: "email" });
+    });
+    expect(view.all("input, textarea").map((el) => [el.getAttribute("inputmode"), el.getAttribute("enterkeyhint")])).toEqual([["numeric", "done"], [null, "enter"], [null, null]]);
+    // @ts-expect-error "none" would leave people without a keyboard
+    const without: Pick<TextFieldProps, "inputMode"> = { inputMode: "none" };
+    expect(without.inputMode).toBeDefined();
+    view.dispose();
+  });
+
   test("each has ids of its own", () => {
     const view = show(() => {
       TextField({ label: "One", value: $(Mut("")), helper: "a" });

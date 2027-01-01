@@ -54,7 +54,9 @@ function Props(props: Readonly<Record<string, PropDoc>>) {
               if (prop.initial) code(prop.initial);
               else span({ class: "none", textContent: "none" });
             });
-            td(prop.text);
+            td(() => {
+              Text(prop.text);
+            });
           });
         }
       });

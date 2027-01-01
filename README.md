@@ -1,6 +1,6 @@
 # @fia/ui
 
-Accessible UI components for [Fia](https://o-sofos.github.io/fia/): Accordion, Alert, Button, Card, Checkbox, Dialog, Radio Group, Select, Slider, Switch, Tabs and Text Field.
+Accessible UI components for [Fia](https://o-sofos.github.io/fia/): Accordion, Alert, Autocomplete, Avatar, Badge, Breadcrumbs, Button, Card, Checkbox, Chip, Dialog, Drawer, Menu, Pagination, Progress, Radio Group, Select, Slider, Snackbar, Switch, Table, Tabs, Text Field and Tooltip.
 
 **[See them all, with live examples](https://o-sofos.github.io/fia-ui/)**
 
@@ -8,7 +8,7 @@ Accessible UI components for [Fia](https://o-sofos.github.io/fia/): Accordion, A
 bunx jsr add @fia/ui
 ```
 
-It needs `@fia/core` 0.21, and **one copy of it** in your app. Bun and npm install a second copy for this package unless you tell them not to, and then the components land in the wrong place and don't see your app's state. Add the setting once, then install again:
+It needs `@fia/core` 0.22, and **one copy of it** in your app. Bun and npm install a second copy for this package unless you tell them not to, and then the components land in the wrong place and don't see your app's state. Add the setting once, then install again:
 
 | | |
 |---|---|
