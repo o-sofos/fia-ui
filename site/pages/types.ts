@@ -23,6 +23,8 @@ export interface ComponentPage {
   readonly intro: string;
   readonly sections: readonly Section[];
   readonly props: Readonly<Record<string, PropDoc>>;
+  /** What to import, when that isn't the component and what is in `also` */
+  readonly imports?: readonly string[];
   /** What comes with it, such as the items of a list */
   readonly also?: readonly { readonly name: string; readonly props: Readonly<Record<string, PropDoc>> }[];
 }

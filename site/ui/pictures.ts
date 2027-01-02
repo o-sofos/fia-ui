@@ -1,7 +1,7 @@
 /** The pictures on the front page's cards: the components themselves, to look at. */
 
 import { $, Mut, div, p } from "@fia/core";
-import { Accordion, Alert, Autocomplete, Avatar, Badge, Breadcrumbs, Button, Card, Checkbox, Chip, Divider, Link, List, ListItem, NumberField, Pagination, Progress, RadioGroup, Select, Skeleton, Slider, Stepper, Switch, Table, Tabs, TextField, ToggleGroup } from "@fia/ui";
+import { Accordion, Alert, Autocomplete, Avatar, Badge, Breadcrumbs, Button, Card, Checkbox, CheckboxGroup, Chip, DateField, Divider, Link, List, ListItem, NumberField, Pagination, Progress, RadioGroup, Rating, Select, Skeleton, Slider, Stepper, Switch, Table, Tabs, TextField, Timeline, TimelineItem, ToggleGroup, TreeView } from "@fia/ui";
 
 export const PICTURES: Readonly<Record<string, () => void>> = {
   autocomplete: () => {
@@ -36,6 +36,50 @@ export const PICTURES: Readonly<Record<string, () => void>> = {
   },
   "number-field": () => {
     NumberField({ label: "Guests", value: $(Mut<number | undefined>(2)), min: 1, max: 8 });
+  },
+  "date-field": () => {
+    DateField({ label: "Arrival", value: $(Mut("2027-04-02")) });
+  },
+  rating: () => {
+    Rating({ label: "Your stay", value: $(Mut(4)) });
+  },
+  "checkbox-group": () => {
+    CheckboxGroup({ label: "Toppings", value: () => ["cheese"], onchange: () => {}, options: [{ value: "cheese", label: "Cheese" }, { value: "olives", label: "Olives" }] });
+  },
+  // Files can't be chosen here
+  "file-field": () => {
+    div({ class: "file-picture" }, () => {
+      p("Drop a file here");
+    });
+  },
+  popover: () => {
+    div({ class: "popover-picture" }, () => {
+      Button({ label: "Filters", size: "small", variant: "outlined", color: "neutral", onclick: () => {} });
+      div({ class: "popover-picture-box" }, () => {
+        p("Open now");
+        p("With a garden");
+      });
+    });
+  },
+  timeline: () => {
+    div({ class: "timeline-picture" }, () => {
+      Timeline({ label: "Parcel" }, () => {
+        TimelineItem({ label: "Delivered", color: "success" });
+        TimelineItem({ label: "On its way" });
+        TimelineItem({ label: "Sent" });
+      });
+    });
+  },
+  "tree-view": () => {
+    div({ class: "full" }, () => {
+      TreeView({ label: "Folders", value: $(Mut<"a" | undefined>("a")), items: [{ value: "src", label: "src", items: [{ value: "a", label: "main.ts" }] }] });
+    });
+  },
+  // A real one is a landmark of the page
+  "bottom-navigation": () => {
+    div({ class: "bottom-picture" }, () => {
+      for (const name of ["Home", "Search", "Saved"]) p(name);
+    });
   },
   "toggle-button": () => {
     ToggleGroup({ label: "Show", labelHidden: true, value: $(Mut<"list" | "map">("list")), options: [{ value: "list", label: "List" }, { value: "map", label: "Map" }] });
