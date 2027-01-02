@@ -1,6 +1,6 @@
 # @fia/ui
 
-Accessible UI components for [Fia](https://o-sofos.github.io/fia/): Accordion, Alert, App Bar, Autocomplete, Avatar, Badge, Breadcrumbs, Button, Card, Checkbox, Chip, Dialog, Divider, Drawer, Link, List, Menu, Number Field, Pagination, Progress, Radio Group, Select, Skeleton, Slider, Snackbar, Stepper, Switch, Table, Tabs, Text Field, Toggle Button and Tooltip.
+Accessible UI components for [Fia](https://o-sofos.github.io/fia/): Accordion, Alert, App Bar, Autocomplete, Avatar, Badge, Bottom Navigation, Breadcrumbs, Button, Card, Checkbox, Checkbox Group, Chip, Date Field, Dialog, Divider, Drawer, File Field, Link, List, Menu, Number Field, Pagination, Popover, Progress, Radio Group, Rating, Select, Skeleton, Slider, Snackbar, Stepper, Switch, Table, Tabs, Text Field, Timeline, Toggle Button, Tooltip and Tree View.
 
 **[See them all, with live examples](https://o-sofos.github.io/fia-ui/)**
 

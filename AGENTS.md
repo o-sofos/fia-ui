@@ -8,7 +8,7 @@
 - Use the browser's own element where there is one (`dialog`, `details`, `select`, `input`).
 - All CSS is the string in `src/styles.ts`. Classes start with `fui-`, colors are `--fui-*` properties with `light-dark()`.
 - Ids come from `newId()` in `src/ids.ts`.
-- What opens next to a control (Menu, Tooltip, Autocomplete) goes through `float()` in `src/floating.ts`, and what covers the page (Dialog, Drawer) through `Modal()` in `src/modal.ts`. A test's DOM has no popovers and no layout: bind `hidden` too, and look at the placement in a real browser.
+- What opens next to a control (Menu, Popover, Tooltip, Autocomplete) goes through `float()` in `src/floating.ts`, and what covers the page (Dialog, Drawer) through `Modal()` in `src/modal.ts`. A test's DOM has no popovers and no layout: bind `hidden` too, and look at the placement in a real browser.
 - A box on the top layer isn't part of its parent's `:hover`: ask the box itself.
 - Accessibility tools find the obvious part only. For a new or changed component, also check by hand:
   - what a press changes elsewhere is said in a `role="status"` that is always on the page (Pagination, Table, a loading Button). Not with `aria-busy`: some screen readers skip what is busy.
@@ -23,6 +23,12 @@
 - A component that comes with another one (`List` and `ListItem`) has its props in the page's `also`.
 - A bar or a row of steps changes its shape with `@container`, by the room it has and not by the window.
 - Chrome counts with the mouse wheel in a focused `input type="number"`: `NumberField` is read-only for that moment.
+- An array can't be in a signal, only in a store: a component with several choices takes `value: () => T[]` and `onchange` (`CheckboxGroup`).
+- A store wraps a `File`, which then can't be read: `createFiles()` holds them.
+- A date that is half typed in is `""` to the browser. Writing that back empties the field: write only what differs (`DateField`).
+- `float()` sets a box's `max-width` itself: limit the width of what is in it (`Popover`, `Tooltip`).
+- A `fieldset` with a computed `ariaDescribedBy` is a false `W217` in `fia-analyzer` (0.23), unless the component has an overload: set it only when there is something to say (`Rating`).
+- The lines of a `TreeView` are next to each other, not in each other, and say their level: a press by a screen reader goes to the middle of a line.
 - Before finishing: `bun run check`, `bun run build`, and look at the page in light, dark and at phone width.
 
 ## UI: Fia (@fia/core)

@@ -70,7 +70,7 @@ export function ComponentView(page: ComponentPage) {
   main({ class: "page" }, () => {
     h1(page.name);
     p({ class: "intro", textContent: page.intro });
-    Code(`import { ${[name, ...also.map((other) => other.name)].join(", ")} } from "@fia/ui";`, "Import");
+    Code(`import { ${(page.imports ?? [name, ...also.map((other) => other.name)]).join(", ")} } from "@fia/ui";`, "Import");
     for (const s of page.sections) {
       section(() => {
         h2({ id: s.id, textContent: s.title });
